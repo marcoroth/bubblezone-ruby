@@ -328,7 +328,7 @@ When using `alt_screen: true` with Bubbletea, mouse coordinates are relative to 
 
 **Requirements:**
 - Go 1.23+
-- Ruby 3.2+
+- Ruby 3.3+
 
 **Install dependencies:**
 
