@@ -44,7 +44,7 @@ end
 
 go_lib_path = File.join(go_lib_dir, "libbubblezone.a")
 
-# Development and preview Rubies (such as 4.1.0-preview2) refuse to load an
+# Development and preview Rubies (such as ruby-head) refuse to load an
 # extension that does not export ruby_abi_version.
 check_ruby_abi = have_macro("RUBY_DLN_CHECK_ABI", "ruby.h")
 
