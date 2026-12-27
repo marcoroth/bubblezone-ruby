@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    bubblezone (0.1.2)
+    bubblezone (0.2.0)
 
 GEM
   remote: https://rubygems.org/
