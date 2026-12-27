@@ -28,8 +28,6 @@ begin
     "x86_64-linux-musl",
   ].freeze
 
-  RCD_NATIVE_RUBY = "4.1.0"
-
   GO_PLATFORMS = {
     "aarch64-linux-gnu" => { goos: "linux", goarch: "arm64", cc: "aarch64-linux-gnu-gcc" },
     "aarch64-linux-musl" => { goos: "linux", goarch: "arm64", cc: "aarch64-linux-musl-gcc" },
@@ -42,6 +40,8 @@ begin
     "x86_64-linux-gnu" => { goos: "linux", goarch: "amd64", cc: "x86_64-linux-gnu-gcc" },
     "x86_64-linux-musl" => { goos: "linux", goarch: "amd64", cc: "gcc" },
   }.freeze
+
+  RCD_NATIVE_RUBY = "4.1.0"
 
   def go_version
     go_mod = File.read("go/go.mod")
@@ -127,8 +127,8 @@ begin
         env = GO_PLATFORMS[platform]
 
         build_script = <<~BASH
-          case "$(uname -m)" in aarch64|arm64) GO_HOST_ARCH=arm64 ;; *) GO_HOST_ARCH=amd64 ;; esac && \
-          curl -sSL https://go.dev/dl/go#{go_version}.linux-${GO_HOST_ARCH}.tar.gz -o /tmp/go.tar.gz && \
+          case "$(uname -m)" in aarch64|arm64) GO_ARCH=arm64 ;; *) GO_ARCH=amd64 ;; esac && \
+          curl -sSL https://go.dev/dl/go#{go_version}.linux-$GO_ARCH.tar.gz -o /tmp/go.tar.gz && \
           sudo tar -C /usr/local -xzf /tmp/go.tar.gz && \
           rm /tmp/go.tar.gz && \
           export PATH=$PATH:/usr/local/go/bin && \

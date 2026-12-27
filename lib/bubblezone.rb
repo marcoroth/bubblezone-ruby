@@ -2,9 +2,8 @@
 
 require_relative "bubblezone/version"
 
-major, minor, _patch = RUBY_VERSION.split(".")
-
 begin
+  major, minor, _patch = RUBY_VERSION.split(".")
   require_relative "bubblezone/#{major}.#{minor}/bubblezone"
 rescue LoadError
   require_relative "bubblezone/bubblezone"
